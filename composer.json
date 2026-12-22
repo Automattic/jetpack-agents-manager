@@ -1,23 +1,42 @@
 {
 	"name": "automattic/jetpack-agents-manager",
 	"description": "Shared AI infrastructure helpers for Automattic plugins",
-	"type": "jetpack-library",
 	"license": "GPL-2.0-or-later",
+	"type": "jetpack-library",
 	"require": {
 		"php": ">=7.4",
-		"automattic/jetpack-assets": "^5.0.27",
-		"automattic/jetpack-connection": "^9.24.0",
-		"automattic/jetpack-constants": "^4.0.1"
+		"automattic/jetpack-assets": "^5.0.28-alpha",
+		"automattic/jetpack-connection": "^9.24.1-alpha",
+		"automattic/jetpack-constants": "^4.0.2-alpha"
 	},
 	"require-dev": {
-		"automattic/phpunit-select-config": "^1.0.12",
+		"automattic/phpunit-select-config": "^1.0.13-alpha",
 		"brain/monkey": "^2.6.2",
 		"yoast/phpunit-polyfills": "^4.0.0"
 	},
+	"suggest": {
+		"automattic/jetpack-autoloader": "Allow for better interoperability with other plugins that use this package."
+	},
+	"minimum-stability": "dev",
+	"prefer-stable": true,
 	"autoload": {
 		"classmap": [
 			"src/"
 		]
+	},
+	"extra": {
+		"autorelease": true,
+		"branch-alias": {
+			"dev-trunk": "0.13.x-dev"
+		},
+		"changelogger": {
+			"link-template": "https://github.com/Automattic/jetpack-agents-manager/compare/v${old}...v${new}"
+		},
+		"mirror-repo": "Automattic/jetpack-agents-manager",
+		"textdomain": "jetpack-agents-manager",
+		"version-constants": {
+			"::PACKAGE_VERSION": "src/class-agents-manager.php"
+		}
 	},
 	"scripts": {
 		"build-development": [
@@ -37,24 +56,5 @@
 			"@composer phpunit"
 		],
 		"test-php-coverage": "php -dpcov.directory=. ./vendor/bin/phpunit-select-config phpunit.#.xml.dist --coverage-php \"$COVERAGE_DIR/php.cov\""
-	},
-	"minimum-stability": "dev",
-	"prefer-stable": true,
-	"extra": {
-		"autorelease": true,
-		"branch-alias": {
-			"dev-trunk": "0.13.x-dev"
-		},
-		"changelogger": {
-			"link-template": "https://github.com/Automattic/jetpack-agents-manager/compare/v${old}...v${new}"
-		},
-		"mirror-repo": "Automattic/jetpack-agents-manager",
-		"textdomain": "jetpack-agents-manager",
-		"version-constants": {
-			"::PACKAGE_VERSION": "src/class-agents-manager.php"
-		}
-	},
-	"suggest": {
-		"automattic/jetpack-autoloader": "Allow for better interoperability with other plugins that use this package."
 	}
 }
