@@ -12,6 +12,9 @@ This is an alpha version! The changes listed here are not final.
 ### Added
 - Tell the app whether the Guidelines page exists for the current user, so it can hide its link on sites without that page.
 
+### Changed
+- Update package dependencies.
+
 ## [0.14.0] - 2026-12-28
 ### Added
 - Add the `agents_manager_should_pre_render_sidebar` filter, so an integration whose variant mounts no app can skip the pre-rendered open sidebar, and make `passes_admin_checks()` and `is_block_editor()` public. [#56245]
